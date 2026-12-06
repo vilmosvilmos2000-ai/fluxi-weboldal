@@ -1,67 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+		<meta name="mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+		<meta name="theme-color" content="#070b14">
+		<meta name="description" content="Terra Reborn – játszható a telefonon, fekvő módban.">
 		<title>Terra Reborn</title>
+		<link rel="manifest" href="manifest.webmanifest">
 		<style>
+:root {
+	color-scheme: dark;
+}
 html, body, #canvas {
 	margin: 0;
 	padding: 0;
 	border: 0;
 }
-
-body {
-	color: white;
-	background-color: black;
+html, body {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	height: 100dvh;
 	overflow: hidden;
+	overscroll-behavior: none;
+	background: #070b14;
+	color: white;
 	touch-action: none;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+	-webkit-tap-highlight-color: transparent;
 }
-
 #canvas {
 	display: block;
+	background: #000;
+	touch-action: none;
 }
-
 #canvas:focus {
 	outline: none;
 }
-
+#safe-probe {
+	position: fixed;
+	visibility: hidden;
+	pointer-events: none;
+	padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
 #status, #status-splash, #status-progress {
 	position: absolute;
 	left: 0;
 	right: 0;
 }
-
 #status, #status-splash {
 	top: 0;
 	bottom: 0;
 }
-
 #status {
-	background-color: #242424;
+	background-color: #070b14;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
+	gap: 18px;
 	visibility: hidden;
+	z-index: 20;
+	padding: max(16px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
 }
-
 #status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
+	position: static;
+	max-height: 42vh;
+	max-width: min(86vw, 420px);
+	margin: 0;
+	object-fit: contain;
 }
-
-#status-progress, #status-notice {
+#status-progress, #status-notice, #play {
 	display: none;
 }
-
 #status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
+	position: static;
+	width: min(86vw, 420px);
+	height: 14px;
+	margin: 0;
+	accent-color: #7dff6a;
 }
-
 #status-notice {
 	background-color: #5b3943;
 	border-radius: 0.5rem;
@@ -74,40 +98,188 @@ body {
 	padding: 1rem;
 	text-align: center;
 	z-index: 1;
+	max-width: 36rem;
+}
+#play {
+	appearance: none;
+	-webkit-appearance: none;
+	border: 0;
+	cursor: pointer;
+	min-height: 56px;
+	padding: 14px 28px;
+	border-radius: 999px;
+	background: #7dff6a;
+	color: #07140a;
+	font: 700 1.15rem/1.2 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	touch-action: manipulation;
+}
+#play-hint {
+	display: none;
+	margin: 0;
+	max-width: 28rem;
+	text-align: center;
+	color: #c9d4e8;
+	font: 500 0.95rem/1.35 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+}
+#rotate {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 40;
+	background: #070b14;
+	color: white;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 24px;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+}
+html.is-phone.is-portrait.game-on #rotate {
+	display: flex;
+}
+.rotate-card p {
+	margin: 12px 0 0;
+	font-size: 1.45rem;
+	font-weight: 700;
+}
+.rotate-card small {
+	display: block;
+	margin-top: 8px;
+	color: #c9d4e8;
+	font-size: 1rem;
+}
+.phone {
+	width: 74px;
+	height: 120px;
+	margin: 0 auto;
+	border: 4px solid #fff;
+	border-radius: 14px;
+	position: relative;
+	animation: tilt 1.6s ease-in-out infinite;
+}
+.phone:before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: 8px;
+	width: 22px;
+	height: 4px;
+	border-radius: 4px;
+	background: #fff;
+	transform: translateX(-50%);
+}
+@keyframes tilt {
+	0%, 20% { transform: rotate(0deg); }
+	45%, 100% { transform: rotate(90deg); }
 }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
+		<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 	</head>
 	<body>
+		<div id="safe-probe"></div>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
-
 		<noscript>
 			Your browser does not support JavaScript.
 		</noscript>
-
 		<div id="status">
 			<img id="status-splash" src="index.png" alt="">
 			<progress id="status-progress"></progress>
+			<button id="play" type="button">Érintsd meg a kezdéshez</button>
+			<p id="play-hint">Fekvő mód a legjobb. iPhone-on: Megosztás, majd Főképernyőhöz adás.</p>
 			<div id="status-notice"></div>
 		</div>
-
+		<div id="rotate" role="status">
+			<div class="rotate-card">
+				<div class="phone" aria-hidden="true"></div>
+				<p>Fordítsd oldalra a telefont</p>
+				<small>A Terra fekvő módban játszható.</small>
+			</div>
+		</div>
 		<script src="index.js"></script>
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":113568,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
+
+function isPhone() {
+	const ua = navigator.userAgent || '';
+	const touch = (navigator.maxTouchPoints || 0) > 0 || 'ontouchstart' in window;
+	const uaMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	const iPadOS = (navigator.maxTouchPoints || 0) > 1 && /Macintosh/.test(ua);
+	const coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+	const shortSide = Math.min(screen.width || 0, screen.height || 0);
+	return uaMobile || iPadOS || (touch && coarse && shortSide > 0 && shortSide <= 1024);
+}
+
+window.TerraIsPhone = isPhone();
+if (window.TerraIsPhone) {
+	GODOT_CONFIG.experimentalVK = true;
+	document.documentElement.classList.add('is-phone');
+}
+
+window.TerraViewport = function () {
+	const vv = window.visualViewport;
+	const fullW = vv ? vv.width : window.innerWidth;
+	const fullH = vv ? vv.height : window.innerHeight;
+	const probe = document.getElementById('safe-probe');
+	const cs = probe ? getComputedStyle(probe) : null;
+	const px = (v) => {
+		const n = parseFloat(v);
+		return Number.isFinite(n) ? n : 0;
+	};
+	const l = cs ? px(cs.paddingLeft) : 0;
+	const r = cs ? px(cs.paddingRight) : 0;
+	const t = cs ? px(cs.paddingTop) : 0;
+	const b = cs ? px(cs.paddingBottom) : 0;
+	return {
+		x: l,
+		y: t,
+		w: Math.max(1, fullW - l - r),
+		h: Math.max(1, fullH - t - b),
+	};
+};
 
 (function () {
+	const PHONE = window.TerraIsPhone;
+	const canvas = document.getElementById('canvas');
 	const statusOverlay = document.getElementById('status');
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
-
+	const playButton = document.getElementById('play');
+	const playHint = document.getElementById('play-hint');
 	let initializing = true;
 	let statusMode = '';
+
+	function syncRotate() {
+		const portrait = PHONE && window.matchMedia('(orientation: portrait)').matches;
+		const started = !document.getElementById('status');
+		document.documentElement.classList.toggle('is-portrait', portrait);
+		document.documentElement.classList.toggle('game-on', started);
+		if (canvas) {
+			canvas.style.visibility = portrait && started ? 'hidden' : '';
+		}
+	}
+
+	function kickResize() {
+		syncRotate();
+		window.dispatchEvent(new Event('resize'));
+	}
+
+	syncRotate();
+	window.addEventListener('orientationchange', function () { setTimeout(kickResize, 180); });
+	window.addEventListener('resize', syncRotate);
+	if (window.visualViewport) {
+		visualViewport.addEventListener('resize', kickResize);
+		visualViewport.addEventListener('scroll', function () {
+			if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+		});
+	}
+	document.addEventListener('touchmove', function (e) {
+		if (e.cancelable) e.preventDefault();
+	}, { passive: false });
+	document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+	document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
 	function setStatusMode(mode) {
 		if (statusMode === mode || !initializing) {
@@ -116,11 +288,14 @@ const engine = new Engine(GODOT_CONFIG);
 		if (mode === 'hidden') {
 			statusOverlay.remove();
 			initializing = false;
+			kickResize();
 			return;
 		}
 		statusOverlay.style.visibility = 'visible';
 		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
 		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		playButton.style.display = mode === 'play' ? 'block' : 'none';
+		playHint.style.display = mode === 'play' ? 'block' : 'none';
 		statusMode = mode;
 	}
 
@@ -148,32 +323,31 @@ const engine = new Engine(GODOT_CONFIG);
 		initializing = false;
 	}
 
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
+	function unlockPhone() {
+		const root = document.documentElement;
+		const req = root.requestFullscreen || root.webkitRequestFullscreen;
+		if (req) {
+			try { Promise.resolve(req.call(root)).catch(function () {}); } catch (e) {}
+		}
+		try {
+			if (screen.orientation && screen.orientation.lock) {
+				Promise.resolve(screen.orientation.lock('landscape')).catch(function () {});
+			}
+		} catch (e) {}
+	}
 
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			Promise.race([
-				navigator.serviceWorker.getRegistration().then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			}).then(() => {
-				window.location.reload();
-			});
-		} else {
+	const GODOT_THREADS_ENABLED = false;
+	const engine = new Engine(GODOT_CONFIG);
+
+	function startEngine() {
+		const missing = Engine.getMissingFeatures({
+			threads: GODOT_THREADS_ENABLED,
+		});
+		if (missing.length !== 0) {
 			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
 			displayFailureNotice(missingMsg + missing.join('\n'));
+			return;
 		}
-	} else {
 		setStatusMode('progress');
 		engine.startGame({
 			'onProgress': function (current, total) {
@@ -185,9 +359,19 @@ const engine = new Engine(GODOT_CONFIG);
 					statusProgress.removeAttribute('max');
 				}
 			},
-		}).then(() => {
+		}).then(function () {
 			setStatusMode('hidden');
 		}, displayFailureNotice);
+	}
+
+	if (PHONE) {
+		setStatusMode('play');
+		playButton.addEventListener('click', function () {
+			unlockPhone();
+			startEngine();
+		});
+	} else {
+		startEngine();
 	}
 }());
 		</script>
