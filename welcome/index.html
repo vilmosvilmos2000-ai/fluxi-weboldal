@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090612">
+  <meta name="description" content="VILMOS X — Your intelligence. Your power. Fedezd fel az intelligens asszisztens új dimenzióját.">
+  <title>VILMOS X — Your Intelligence. Your Power.</title>
+  <style>
+    :root{
+      --bg:#090612;--panel:rgba(255,255,255,.065);--line:rgba(255,255,255,.13);
+      --text:#f8f6ff;--muted:#aaa4bd;--purple:#a78bfa;--violet:#8b5cf6;--cyan:#67e8f9;
+      --pink:#e879f9;--radius:24px;--max:1180px
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 12% 8%,rgba(124,58,237,.22),transparent 36%),radial-gradient(ellipse at 88% 22%,rgba(34,211,238,.12),transparent 30%),radial-gradient(ellipse at 50% 85%,rgba(168,85,247,.13),transparent 38%),#090612}
+    body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .nav{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(9,6,18,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+    .nav-inner{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.13em;font-size:16px}
+    .brand-mark{width:37px;height:37px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,rgba(167,139,250,.28),rgba(103,232,249,.12));border:1px solid rgba(196,181,253,.42);box-shadow:0 0 28px rgba(139,92,246,.25),inset 0 1px rgba(255,255,255,.3)}
+    .brand-mark svg{width:23px;height:23px}
+    .brand em{font-style:normal;color:#c4b5fd}
+    .nav-links{display:flex;align-items:center;gap:30px;color:#c6c0d5;font-size:13px}
+    .nav-links a:hover{color:white}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:14px;border:1px solid rgba(255,255,255,.17);color:white;background:rgba(255,255,255,.06);font-size:13px;font-weight:700;transition:.25s;cursor:pointer}
+    .btn:hover{transform:translateY(-2px);border-color:rgba(196,181,253,.55);box-shadow:0 10px 35px rgba(139,92,246,.2)}
+    .btn-primary{border:1px solid rgba(216,180,254,.55);background:linear-gradient(110deg,#7c3aed,#a855f7 55%,#6366f1);box-shadow:0 8px 30px rgba(139,92,246,.28),inset 0 1px rgba(255,255,255,.25)}
+    .btn-primary:hover{box-shadow:0 12px 40px rgba(168,85,247,.42)}
+    .menu-btn{display:none;background:none;border:0;color:white;font-size:24px}
+    .hero{position:relative;padding:100px 0 105px;min-height:690px;display:flex;align-items:center}
+    .hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:62px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(196,181,253,.22);border-radius:100px;background:rgba(139,92,246,.1);color:#d8ccff;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .spark{width:7px;height:7px;border-radius:50%;background:#c4b5fd;box-shadow:0 0 14px #a78bfa}
+    h1{font-size:clamp(48px,6.3vw,82px);line-height:.99;letter-spacing:-.065em;margin:25px 0 23px;font-weight:790}
+    .gradient-text{background:linear-gradient(100deg,#fff 0%,#d8b4fe 34%,#a78bfa 62%,#67e8f9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy{max-width:510px;color:#b9b2ca;font-size:17px;line-height:1.8}
+    .hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:31px}
+    .micro{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px;color:#8f89a3;font-size:11px}
+    .micro span{display:flex;align-items:center;gap:7px}
+    .micro i{font-style:normal;color:#a78bfa}
+    .visual{position:relative;min-height:475px;display:grid;place-items:center}
+    .orb{position:absolute;width:390px;height:390px;border-radius:50%;background:conic-gradient(from 25deg,rgba(103,232,249,.0),rgba(168,85,247,.42),rgba(124,58,237,.05),rgba(103,232,249,.3),rgba(168,85,247,.0));filter:blur(35px);animation:spin 24s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .orbit{position:absolute;width:410px;height:410px;border:1px solid rgba(196,181,253,.16);border-radius:50%;transform:rotate(-25deg) scaleY(.48)}
+    .orbit:before,.orbit:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#c4b5fd;box-shadow:0 0 20px 5px rgba(167,139,250,.8)}
+    .orbit:before{top:15%;left:18%}.orbit:after{right:13%;bottom:16%;background:#67e8f9;box-shadow:0 0 20px 5px rgba(103,232,249,.65)}
+    .chat-card{position:relative;width:min(100%,490px);padding:22px;border-radius:27px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));box-shadow:0 35px 100px rgba(0,0,0,.45),0 0 70px rgba(139,92,246,.17),inset 0 1px rgba(255,255,255,.22);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);transform:rotateY(-7deg) rotateX(3deg);z-index:2}
+    .chat-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .chat-brand{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.1em}
+    .mini-logo{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#22d3ee);font-weight:900}
+    .online{font-size:10px;color:#86efac}.online:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;margin-right:6px}
+    .chat-content{padding:21px 2px 8px}
+    .chat-label{font-size:10px;color:#938ba8;text-transform:uppercase;letter-spacing:.14em;margin-bottom:12px}
+    .question{margin-left:auto;max-width:82%;padding:12px 15px;border-radius:17px 17px 5px 17px;background:linear-gradient(120deg,rgba(124,58,237,.38),rgba(99,102,241,.22));border:1px solid rgba(196,181,253,.22);font-size:12px;color:#f0eaff}
+    .answer{display:flex;gap:11px;margin-top:20px;font-size:12px;color:#d4cfe0;line-height:1.75}
+    .answer-icon{flex:0 0 27px;height:27px;border-radius:9px;background:linear-gradient(135deg,#8b5cf6,#22d3ee);display:grid;place-items:center;color:white;font-weight:900}
+    .answer strong{color:#fff}
+    .sources{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 0 38px}
+    .source{font-size:9px;color:#c4b5fd;padding:6px 9px;border-radius:8px;background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2)}
+    .chat-input{margin-top:24px;border:1px solid rgba(255,255,255,.13);background:rgba(4,3,12,.35);border-radius:14px;padding:12px 13px;display:flex;justify-content:space-between;color:#817a93;font-size:11px}
+    .send{width:27px;height:27px;border-radius:9px;background:linear-gradient(135deg,#8b5cf6,#6366f1);display:grid;place-items:center;color:white}
+    .float-chip{position:absolute;z-index:3;padding:11px 14px;border-radius:14px;background:rgba(28,20,48,.8);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.3);font-size:10px;color:#e8e2f5}
+    .float-chip b{color:#c4b5fd}.chip-one{top:49px;right:-10px}.chip-two{bottom:42px;left:-15px}
+    section{padding:95px 0}
+    .section-head{text-align:center;max-width:670px;margin:0 auto 48px}
+    .section-head h2{font-size:clamp(34px,4vw,51px);line-height:1.08;letter-spacing:-.05em;margin:15px 0}
+    .section-head p{color:var(--muted);font-size:15px}
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .glass{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    .feature{padding:25px;min-height:230px;transition:.3s;position:relative;overflow:hidden}
+    .feature:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:rgba(139,92,246,.13);filter:blur(35px);right:-60px;bottom:-60px}
+    .feature:hover{transform:translateY(-6px);border-color:rgba(196,181,253,.38);box-shadow:0 20px 50px rgba(0,0,0,.2)}
+    .feature-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(167,139,250,.25),rgba(103,232,249,.1));border:1px solid rgba(196,181,253,.2);color:#d8b4fe;font-size:20px;margin-bottom:24px}
+    .feature small{color:#8f83b2;font-size:10px;letter-spacing:.15em;font-weight:800}
+    .feature h3{font-size:17px;margin:7px 0}
+    .feature p{font-size:12px;color:#a9a2b9;line-height:1.7;margin:0}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+    .step{padding:27px;position:relative}
+    .step-num{font-size:12px;color:#c4b5fd;letter-spacing:.16em;font-weight:800}
+    .step h3{font-size:21px;margin:18px 0 8px}
+    .step p{font-size:13px;color:var(--muted);margin:0}
+    .step-line{height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.55),transparent);margin:23px 0 0}
+    .showcase{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center}
+    .showcase-copy h2{font-size:clamp(36px,4.2vw,55px);line-height:1.06;letter-spacing:-.055em;margin:17px 0}
+    .showcase-copy p{color:var(--muted);font-size:14px}
+    .check-list{list-style:none;padding:0;margin:25px 0;display:grid;gap:13px;color:#d2ccdf;font-size:13px}
+    .check-list li:before{content:"✓";color:#a78bfa;margin-right:10px;font-weight:900}
+    .product-window{padding:14px;border-radius:27px;background:linear-gradient(140deg,rgba(255,255,255,.12),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.17);box-shadow:0 30px 90px rgba(0,0,0,.35)}
+    .window-bar{height:35px;display:flex;align-items:center;gap:6px;padding:0 7px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#a78bfa;opacity:.7}
+    .window-title{margin-left:auto;margin-right:auto;font-size:9px;color:#8e879e;letter-spacing:.12em}
+    .window-body{display:grid;grid-template-columns:125px 1fr;min-height:300px;border:1px solid rgba(255,255,255,.09);border-radius:17px;overflow:hidden;background:rgba(8,5,18,.58)}
+    .side{padding:16px 10px;border-right:1px solid rgba(255,255,255,.08);color:#8e879e;font-size:9px}
+    .side-logo{color:white;font-weight:800;letter-spacing:.1em;margin-bottom:24px}
+    .side-item{padding:8px;border-radius:8px;margin:4px 0}.side-item.active{background:rgba(139,92,246,.2);color:#e9ddff}
+    .mock-main{padding:26px 23px}
+    .mock-main h4{font-size:18px;margin:0 0 7px}
+    .mock-main>p{font-size:10px;color:#8e879e;margin:0 0 25px}
+    .mock-question{margin-left:auto;max-width:80%;background:rgba(139,92,246,.2);padding:10px 12px;border-radius:12px;font-size:10px}
+    .mock-answer{font-size:10px;color:#c9c3d5;line-height:1.8;margin-top:20px;max-width:95%}
+    .mock-answer b{color:#e8ddff}
+    .mock-tags{display:flex;gap:6px;margin-top:13px;flex-wrap:wrap}
+    .mock-tags span{font-size:8px;color:#c4b5fd;padding:5px 7px;border:1px solid rgba(167,139,250,.2);border-radius:6px}
+    .brand-block{position:relative;overflow:hidden;text-align:center;padding:80px 25px;border-radius:32px;border:1px solid rgba(196,181,253,.17);background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.25),transparent 58%),linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+    .brand-block:before{content:"V";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:340px;font-weight:900;line-height:1;color:rgba(196,181,253,.025);pointer-events:none}
+    .brand-block h2{font-size:clamp(43px,6vw,72px);line-height:1;letter-spacing:-.06em;margin:18px 0}
+    .brand-block p{color:#b6aec7;max-width:550px;margin:0 auto 26px;font-size:14px}
+    .faq{max-width:780px;margin:auto}
+    details{border-bottom:1px solid rgba(255,255,255,.1);padding:20px 4px}
+    summary{cursor:pointer;list-style:none;font-weight:650;font-size:15px;display:flex;justify-content:space-between;gap:15px}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";font-size:22px;color:#c4b5fd;font-weight:400;line-height:1}
+    details[open] summary:after{content:"−"}
+    details p{color:var(--muted);font-size:13px;max-width:680px;margin:14px 0 0}
+    .final-cta{text-align:center;padding:85px 20px 100px}
+    .final-cta h2{font-size:clamp(39px,5.5vw,65px);letter-spacing:-.06em;line-height:1.04;margin:17px 0}
+    .final-cta p{color:var(--muted);font-size:14px;margin:0 auto 27px}
+    footer{border-top:1px solid rgba(255,255,255,.09);padding:30px 0;color:#888198;font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+    .footer-links a:hover{color:white}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:35px}.hero{padding:75px 0 65px}.hero-copy{max-width:650px}.visual{min-height:440px}.feature-grid{grid-template-columns:repeat(2,1fr)}.showcase{grid-template-columns:1fr;gap:35px}.nav-links{gap:17px}}
+    @media(max-width:650px){.wrap{width:min(100% - 32px,var(--max))}.nav-inner{height:68px}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 22px 22px;background:rgba(9,6,18,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.nav-actions .btn{display:none}.menu-btn{display:block}.hero{padding:65px 0 45px;min-height:auto}h1{font-size:54px}.hero-copy{font-size:15px}.visual{min-height:390px}.chat-card{padding:16px;transform:none}.orb{width:290px;height:290px}.orbit{width:320px;height:320px}.chip-one{right:-2px;top:22px}.chip-two{left:-3px;bottom:15px}.feature-grid{grid-template-columns:1fr}.feature{min-height:190px}.steps{grid-template-columns:1fr}.step{padding:23px}.step-line{margin-top:17px}.window-body{grid-template-columns:85px 1fr;min-height:275px}.side{font-size:8px;padding:12px 7px}.mock-main{padding:20px 13px}.mock-main h4{font-size:15px}.brand-block{padding:65px 18px}.brand-block:before{font-size:240px}section{padding:70px 0}.section-head{margin-bottom:32px}.footer-inner{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="VILMOS X kezdőlap">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 7.5 13.2 24h5.5L27 7.5h-6.1l-5 10.1-4.8-10.1H5Z" fill="url(#g)"/><defs><linearGradient id="g" x1="5" y1="7" x2="27" y2="25" gradientUnits="userSpaceOnUse"><stop stop-color="#E9D5FF"/><stop offset=".52" stop-color="#A78BFA"/><stop offset="1" stop-color="#67E8F9"/></linearGradient></defs></svg></span>
+        VILMOS <em>X</em>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">Funkciók</a><a href="#how">Hogyan működik?</a><a href="#showcase">Bemutató</a><a href="#faq">GYIK</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn" href="#showcase">Felfedezés</a>
+        <a class="btn btn-primary" href="#start">Kezdés <span>↗</span></a>
+        <button class="menu-btn" id="menuBtn" aria-label="Menü megnyitása" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="spark"></span> A következő generációs AI</div>
+          <h1>Ismerd meg az új<br><span class="gradient-text">intelligenciád.</span></h1>
+          <p class="hero-copy">Fedezd fel az okosabb keresés, alkotás és gondolkodás élményét. A VILMOS X egy új dimenzióba emeli a digitális asszisztensedet.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#start">Fedezd fel a VILMOS X-et <span>→</span></a>
+            <a class="btn" href="#features">Funkciók megtekintése</a>
+          </div>
+          <div class="micro"><span><i>✦</i> Modern AI-élmény</span><span><i>◈</i> Egyetlen felületen</span><span><i>⌁</i> Neked tervezve</span></div>
+        </div>
+        <div class="visual reveal" aria-label="VILMOS X AI chat látványterv">
+          <div class="orb"></div><div class="orbit"></div>
+          <div class="float-chip chip-one">✦ <b>Intelligens válaszok</b></div>
+          <div class="float-chip chip-two">◈ Több lehetőség. <b>Egy asszisztens.</b></div>
+          <div class="chat-card">
+            <div class="chat-top"><div class="chat-brand"><span class="mini-logo">V</span> VILMOS X</div><span class="online">Online élmény</span></div>
+            <div class="chat-content">
+              <div class="chat-label">Beszélgetés előnézet</div>
+              <div class="question">Szia! Miben tudsz segíteni egy új ötletemmel?</div>
+              <div class="answer"><span class="answer-icon">✦</span><div><strong>Szia! Örülök, hogy itt vagy.</strong><br>Segítek rendszerezni a gondolataidat, utánajárni a kérdéseidnek, és új lehetőségeket találni. Kezdjük az ötleteddel!</div></div>
+              <div class="sources"><span class="source">✧ Kutatás</span><span class="source">◫ Dokumentumok</span><span class="source">⌁ Asszisztens</span></div>
+              <div class="chat-input"><span>Kérdezz bármit...</span><span class="send">↑</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="eyebrow">A lehetőségek tárháza</div><h2>Minden, amire szükséged van.<br><span class="gradient-text">Egy intelligencia.</span></h2><p>Ismerd meg azokat a képességeket, amelyek egyszerűbbé és gördülékenyebbé teszik a mindennapokat.</p></div>
+        <div class="feature-grid">
+          <article class="feature glass reveal"><div class="feature-icon">⌕</div><small>01 / KUTATÁS</small><h3>Intelligens webes kutatás</h3><p>Fedezz fel témákat, gyűjts információkat, és juss átláthatóbb válaszokhoz.</p></article>
+          <article class="feature glass reveal"><div class="feature-icon">◖</div><small>02 / HANG</small><h3>Természetes hangélmény</h3><p>Kapcsolódj kényelmesebben hangalapú interakciókon keresztül.</p></article>
+          <article class="feature glass reveal"><div class="feature-icon">▤</div><small>03 / DOKUMENTUMOK</small><h3>Dokumentumintelligencia</h3><p>Dolgozz fel dokumentumokat, és találd meg gyorsabban a fontos részleteket.</p></article>
+          <article class="feature glass reveal"><div class="feature-icon">✧</div><small>04 / ASSZISZTENS</small><h3>Személyes AI-élmény</h3><p>Gondolkodj, tervezz és alkoss egy letisztult digitális térben.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="eyebrow">Egyszerűen. Intelligensen.</div><h2>Az intelligencia<br><span class="gradient-text">újragondolva.</span></h2><p>Három egyszerű lépés, hogy közelebb kerülj a válaszokhoz és az ötleteidhez.</p></div>
+        <div class="steps">
+          <article class="step glass reveal"><div class="step-num">01 — KÉRDEZZ</div><h3>Mondd el, mire van szükséged.</h3><p>Fogalmazd meg a kérdésed vagy oszd meg az ötleted a VILMOS X-szel.</p><div class="step-line"></div></article>
+          <article class="step glass reveal"><div class="step-num">02 — FEDEZD FEL</div><h3>Induljon a gondolkodás.</h3><p>Használd az asszisztensedet információk feldolgozására és új nézőpontok keresésére.</p><div class="step-line"></div></article>
+          <article class="step glass reveal"><div class="step-num">03 — HALADJ TOVÁBB</div><h3>Alakítsd tettekké az ötleteket.</h3><p>Kapj áttekinthető segítséget, és lépj tovább magabiztosabban.</p><div class="step-line"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase">
+      <div class="wrap showcase">
+        <div class="showcase-copy reveal">
+          <div class="eyebrow">A te digitális tered</div>
+          <h2>Kevesebb zaj.<br><span class="gradient-text">Több lehetőség.</span></h2>
+          <p>A VILMOS X célja, hogy az intelligens eszközök használata természetes, átlátható és inspiráló legyen.</p>
+          <ul class="check-list"><li>Letisztult, könnyen használható felület</li><li>Átgondolt beszélgetési élmény</li><li>Modern, reszponzív megjelenés</li><li>Folyamatosan bővíthető lehetőségek</li></ul>
+          <a class="btn btn-primary" href="#start">Ismerd meg közelebbről →</a>
+        </div>
+        <div class="product-window reveal">
+          <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="window-title">VILMOS X / WORKSPACE PREVIEW</span></div>
+          <div class="window-body">
+            <aside class="side"><div class="side-logo">VILMOS X</div><div class="side-item active">✧ Új beszélgetés</div><div class="side-item">◷ Előzmények</div><div class="side-item">▤ Fájlok</div><div class="side-item">⚙ Beállítások</div></aside>
+            <div class="mock-main"><h4>Miben segíthetek?</h4><p>Gondolkodjunk együtt valami nagyszerűn.</p><div class="mock-question">Készíts egy tervet az új projektemhez.</div><div class="mock-answer"><b>Persze! Kezdjük az alapokkal.</b><br><br>Egy jó projektterv segít tisztázni a célt, a legfontosabb mérföldköveket és a következő lépéseket. Először bontsuk fel az ötletet kezelhető részekre.</div><div class="mock-tags"><span>✦ Ötletelés</span><span>◈ Tervezés</span><span>⌕ Kutatás</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="brand-block reveal">
+          <div class="eyebrow">A gondolkodás új dimenziója</div>
+          <h2>Think beyond<br><span class="gradient-text">the ordinary.</span></h2>
+          <p>A technológia akkor igazán értékes, ha új lehetőségeket nyit meg. A VILMOS X azért született, hogy a felfedezés, a megértés és az alkotás egyszerűbb élmény legyen.</p>
+          <a class="btn btn-primary" href="#start">Lépj be a VILMOS X világába →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="eyebrow">Jó, ha tudod</div><h2>Gyakori <span class="gradient-text">kérdések.</span></h2><p>Néhány válasz, hogy könnyebben megismerd a VILMOS X-et.</p></div>
+        <div class="faq reveal">
+          <details><summary>Mi az a VILMOS X?</summary><p>A VILMOS X egy modern, személyes AI-asszisztens márka és digitális élmény, amelynek célja, hogy segítse a tájékozódást, a gondolkodást és az alkotást.</p></details>
+          <details><summary>Mire használhatom?</summary><p>A rendelkezésre álló funkcióktól függően kérdések megválaszolására, ötletelésre, információk feldolgozására és különféle feladatok támogatására.</p></details>
+          <details><summary>Feltölthetek dokumentumokat?</summary><p>Amennyiben az alkalmazásodban elérhető a dokumentumfeltöltés, fájlokat is használhatsz az asszisztenssel végzett munkához.</p></details>
+          <details><summary>Használhatom telefonon?</summary><p>Igen, ez a bemutatkozó oldal reszponzív, így mobilon, tableten és asztali számítógépen is alkalmazkodik a képernyőhöz.</p></details>
+          <details><summary>Hogyan kezdhetem el?</summary><p>A „Kezdés” gombbal az alkalmazásod belépési vagy főoldalára irányíthatod a látogatókat. A pontos cél-URL-t a saját projektedben kell beállítani.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="start">
+      <div class="wrap reveal">
+        <div class="eyebrow">Készen állsz?</div>
+        <h2>A következő ötleted<br><span class="gradient-text">itt kezdődik.</span></h2>
+        <p>Lépj be az intelligensebb felfedezés világába.</p>
+        <a class="btn btn-primary" href="https://vilmosgpt.lovable.app/" target="_blank" rel="noopener">VILMOS X megnyitása ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M5 7.5 13.2 24h5.5L27 7.5h-6.1l-5 10.1-4.8-10.1H5Z" fill="url(#fg)"/><defs><linearGradient id="fg" x1="5" y1="7" x2="27" y2="25"><stop stop-color="#E9D5FF"/><stop offset=".55" stop-color="#A78BFA"/><stop offset="1" stop-color="#67E8F9"/></linearGradient></defs></svg></span> VILMOS <em>X</em></a>
+      <div>YOUR INTELLIGENCE. YOUR POWER.</div>
+      <div class="footer-links"><a href="#features">Funkciók</a><a href="#showcase">Bemutató</a><a href="#faq">GYIK</a><a href="#top">Vissza az elejére ↑</a></div>
+      <div>© <span id="year"></span> VILMOS X. Minden jog fenntartva.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰';});
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
